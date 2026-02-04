@@ -16,10 +16,10 @@ export class PokeApiFetchAdapter implements HttpAdapter{
 }
 
 export class PokeApiAdapter implements HttpAdapter{
-    //private readonly axios = axios;
+    private readonly axios = axios;
 
     async get <T>(url: string){
-        const { data } = await axios.get<T>(url)  
+        const { data } = await this.axios.get<T>(url)  
         return data;                                                               
     }
 
