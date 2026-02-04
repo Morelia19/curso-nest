@@ -1,5 +1,5 @@
-import axios from 'axios'
 import { PokeapiResponse, Move } from '../interfaces/pokeapi-response.interface';
+import { PokeApiAdapter, PokeApiFetchAdapter, HttpAdapter } from '../api/pokeApi.adapter';
 
 export class Pokemon {   
     
@@ -9,7 +9,8 @@ export class Pokemon {
     
     constructor(
         public readonly id:number, 
-        public name: string
+        public name: string,
+        private readonly http: HttpAdapter
     ) {}
 
     scream() {
@@ -21,13 +22,16 @@ export class Pokemon {
     }
 
     async getMoves(): Promise<Move[]>{
-        const { data } = await axios.get<PokeapiResponse>('https://pokeapi.co/api/v2/pokemon/4')                                                                  
+        const data = await this.http.get<PokeapiResponse>('https://pokeapi.co/api/v2/pokemon/4')
         console.log(data.moves[0].move.name)
+
         return data.moves
     }
 }
 
-export const charmander = new Pokemon(4, 'Charmander')
+const pokeApiAxios = new PokeApiAdapter();
+const pokeApiFetch = new PokeApiFetchAdapter();
+export const charmander = new Pokemon(4, 'Charmander', pokeApiAxios)
 console.log(charmander.imageUrl)
 
 // charmander.speak()
